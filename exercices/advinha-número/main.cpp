@@ -17,16 +17,16 @@ int main() {
     std::cout << "================= Advinha-Número ================" << '\n';
 
     while(running) {
-        std::cout << "Chute um número: ";
+        std::cout << "Chute um número (1-10): ";
         std::cin >> guess;
         tries++;
 
         // Compara os números
         if (guess > number) {
-            std::cout << "O número menor!" << '\n' << '\n';
+            std::cout << "O número é menor!" << '\n' << '\n';
 
         } else if (guess < number) {
-            std::cout << "O número maior!" << '\n' << '\n';
+            std::cout << "O número é maior!" << '\n' << '\n';
         
         // Se ganhar
         } else {
