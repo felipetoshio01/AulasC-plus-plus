@@ -8,13 +8,13 @@
     Sintaxe 1:
     
     for(int i = 0; i < sizeof(array)/sizeof(array[0]); i++) {
-        cout << array[i];
+        std::cout << array[i];
     }
 
     Sintaxe 2:
 
     for(<type> <item-name> : array) {
-        cout << <item-name>;
+        std::cout << <item-name>;
     }
 =====================================================================
 */

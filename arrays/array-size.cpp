@@ -7,7 +7,7 @@
     -> Como cada elemento tem o mesmo tamanho, então podemos
     descobrir o total de elementos por:
 
-    sizeof(array)/sizeof(array[0])
+    sizeof(array) / sizeof(array[0])
 ================================================================
 */
 
@@ -17,7 +17,7 @@ int main() {
 
     std::cout << "O array numbers tem tamanho de " << sizeof(numbers) << " bytes\n";
 
-    int array_size = sizeof(numbers)/sizeof(numbers[0]);
+    int array_size = sizeof(numbers) / sizeof(numbers[0]);
 
     std::cout << "O array tem " << array_size << " elementos";
 
