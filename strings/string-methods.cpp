@@ -2,7 +2,7 @@
 
 int main() {
 
-    std::string string;
+    std::string string{};
     std::cout << "Digite uma string: ";
     std::getline(std::cin, string);
 

@@ -4,8 +4,8 @@
 
 int main() {
 
-    double num1 = 3;
-    double num2 = 5;
+    double num1{3};
+    double num2{5};
 
     // Soma
     std::cout << "num1 + num2:  " << num1 + num2 << '\n';
@@ -22,7 +22,7 @@ int main() {
 
     // Módulo
     // -> Somente com inteiros
-    std::cout << "num1 % num2: " << (int) num1 % (int) num2 << '\n';
+    std::cout << "num1 % num2: " << static_cast<int>(num1) % static_cast<int>(num2) << '\n';
 
     // ++ e --
     num1++;

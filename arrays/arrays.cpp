@@ -16,7 +16,7 @@
 
 int main() {
 
-    std::string fruits[3] = {"maçã", "banana", "laranja"};
+    std::string fruits[3]{"maçã", "banana", "laranja"};
 
     // Acessar elementos
     std::cout << "Elementos do array: \n";

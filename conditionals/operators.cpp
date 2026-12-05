@@ -1,14 +1,16 @@
 #include <iostream>
 
 /*
+===================
     || = OU
     && = E
     !  = NÃO
+===================
 */
 
 int main() {
 
-    int number;
+    int number{};
 
     std::cout << "Escolha um número: ";
     std::cin >> number;

@@ -14,7 +14,7 @@
 */
 
 int main() {
-    std::string password;
+    std::string password{};
 
     do {
         std::cout << "Escolha uma senha (min: 8 caracteres): ";

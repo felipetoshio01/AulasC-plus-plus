@@ -19,9 +19,9 @@
 int main() {
 
     // Variáveis
-    std::string username;
-    int age;
-    std::string phrase;
+    std::string username{};
+    int age{};
+    std::string phrase{};
 
     // std::getline() pois há espaços em branco
     std::cout << "Qual o seu nome? ";

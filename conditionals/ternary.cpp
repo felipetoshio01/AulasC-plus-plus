@@ -9,11 +9,11 @@
 
 int main() {
 
-    int number;
+    int number{};
     std::cout << "Digite um número: ";
     std::cin >> number;
 
-    bool isEven = number % 2 == 0 ? true : false;
+    bool isEven {number % 2 == 0 ? true : false};
 
     std::cout << "É par (0 = não; 1 = sim)? " << isEven;
 

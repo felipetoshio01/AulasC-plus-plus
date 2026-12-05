@@ -10,8 +10,8 @@ using number_t = int;
 
 int main() {
 
-    str_t name = "Renato Moura";
-    number_t age = 65;
+    str_t name{"Renato Moura"};
+    number_t age{65};
 
     std::cout << "Olá, " << name << '\n';
     std::cout << "Você tem " << age << " anos";

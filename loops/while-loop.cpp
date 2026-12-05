@@ -14,8 +14,8 @@
 */
 
 int main() {
-    bool correct = false;
-    int answer;
+    bool correct{false};
+    int answer{};
 
     while (!correct) {
         std::cout << "Quanto é 12 x 5? ";

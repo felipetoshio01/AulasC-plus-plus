@@ -16,9 +16,9 @@
 
 int main() {
 
-    int num1 = 0;
-    int num2 = 1000000;
-    int num3 = 999;
+    int num1{0};
+    int num2{1000000};
+    int num3{999};
 
     std::cout << "Tamanho de 0: " << sizeof(num1) << '\n';
     std::cout << "Tamanho de 1000000: " << sizeof(num2) << '\n';

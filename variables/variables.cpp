@@ -3,34 +3,34 @@
 int main() {
 
     // Declaração. É obrigatório dizer o type da variável
-    int x;
+    int x{};
 
     // Associação de valor
     x = 5;
     
     /*
     Associação e declaração pode ser feita em uma linha
-    int x = 5;
+    int x {5};
     */
 
     // ===== Tipos primitivos =====
     // int = inteiros
-    int age = 17;
+    int age{17};
 
     // double = decimais
-    double money = 19.99;
+    double money{19.99};
 
     // char = caracteres únicos; somente com aspas simples
-    char level = 'A';
+    char level{'A'};
 
     // std::string = vários caracteres; somente com aspas duplas
-    std::string name = "Carlinhos Pauleira";
+    std::string name{"Carlinhos Pauleira"};
 
     // bool = true ou false
-    bool employed = true;
+    bool employed{true};
 
     // const = contantes
-    const double PI = 3.14159;
+    const double PI{3.14159};
     
     std::cout << "Nome: " << name << '\n';
     std::cout << "Idade: " << age << '\n';

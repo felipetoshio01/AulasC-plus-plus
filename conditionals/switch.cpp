@@ -21,7 +21,7 @@
 
 int main() {
 
-    int dayOfWeek;
+    int dayOfWeek {};
 
     std::cout << "Insira o dia da semana (1 a 7): ";
     std::cin >> dayOfWeek;

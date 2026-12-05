@@ -1,18 +1,19 @@
 #include <iostream>
-#include <ctime>
+#include <random>
 
-int randomize() {return rand() % 10 + 1;}
+int randomize(std::mt19937 &gen, int start_value, int end_value);
 
 int main() {
-    // seed
-    srand(time(NULL));
 
-    bool running = true;
-    int number = randomize();
-    int guess;
-    int tries = 0;
+    // Inicia o PRNG
+    std::mt19937 mt{std::random_device{}()};
 
-    char repeat;
+    bool running{true};
+    int number{randomize(mt, 1, 10)};
+    int guess{};
+    int tries{};
+
+    char repeat{};
 
     std::cout << "================= Advinha-Número ================" << '\n';
 
@@ -39,7 +40,7 @@ int main() {
             // Repetir
             if (repeat == 'Y' || repeat == 'y') {
                 std::cout << "De novo!" << '\n' << '\n';
-                number = randomize();
+                number = randomize(mt, 1, 10);
                 tries = 0;
             
             // Não repetir
@@ -55,4 +56,12 @@ int main() {
     }
 
     return 0;
+}
+
+int randomize(std::mt19937 &gen, int start_value, int end_value) {
+    
+    // Limita o gerador
+    std::uniform_int_distribution dist{start_value, end_value};
+
+    return dist(gen);
 }

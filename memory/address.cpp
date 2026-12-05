@@ -12,9 +12,9 @@
 
 int main() {
 
-    std::string a = "Alice";
-    std::string t = "Toshio";
-    std::string m = "Medina ❤️";
+    std::string a{"Alice"};
+    std::string t{"Toshio"};
+    std::string m{"Medina ❤️"};
 
     std::cout << "Endereço de a: " << &a << '\n';
     std::cout << "Endereço de t: " << &t << '\n';

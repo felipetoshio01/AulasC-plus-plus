@@ -16,7 +16,7 @@
 */
 int main() {
 
-    int age;
+    int age{};
 
     std::cout << "Qual a sua idade? ";
     std::cin >> age;

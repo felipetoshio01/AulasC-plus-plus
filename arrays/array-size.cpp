@@ -13,7 +13,7 @@
 
 int main() {
 
-    int numbers[] {1, 2, 3, 4, 5};
+    int numbers[]{1, 2, 3, 4, 5};
 
     std::cout << "O array numbers tem tamanho de " << sizeof(numbers) << " bytes\n";
 

@@ -3,11 +3,11 @@
 // namespace serve para evitar conflitos de variáveis
 
 namespace user1 {
-    std::string password = "12345";
+    std::string password{"12345"};
 }
 
 namespace user2 {
-    std::string password = "BananaSauro";
+    std::string password{"BananaSauro"};
 }
 
 // :: = delimitador de escopo da variável

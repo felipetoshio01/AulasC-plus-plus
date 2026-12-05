@@ -1,15 +1,16 @@
 #include <iostream>
-#include <ctime>
+#include <random>
 
-std::string compute_result(int user_guess);
+std::string compute_result(std::mt19937 &gen, int user_guess);
 
 int main() {
 
-    int user_guess;
-    std::string result;
-    char continue_response;
-    bool running = true;
-    srand(time(NULL));
+    int user_guess{};
+    std::string result{};
+    char continue_response{};
+    bool running{true};
+
+    std::mt19937 mt{std::random_device{}()};  // Inicializa o PRNG
 
     std::cout << "-=-=-=-=-=-=-=-=- PEDRA-PAPEL-TESOURA -=-=-=-=-=-=-=-=-\n";
 
@@ -19,7 +20,7 @@ int main() {
         std::cout << "Pedra, papel ou tesoura? ";
         std::cin >> user_guess;
 
-        result = compute_result(user_guess);
+        result = compute_result(mt, user_guess);
 
         std::cout << result << "\n\n";
         std::cout << "Tentar novamente? [Y/N] ";
@@ -41,8 +42,11 @@ int main() {
     return 0;
 }
 
-std::string compute_result(int user_guess) {
-    int computer_guess = rand() % 3 + 1;
+std::string compute_result(std::mt19937 &gen, int user_guess) {
+
+    // Gerador de números de 1 até 3
+    std::uniform_int_distribution dist_3{1, 3};  // Delimita
+    int computer_guess{dist_3(gen)};  // Cria o número
 
     /*
     [1] = pedra

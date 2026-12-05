@@ -22,12 +22,12 @@
 
 int main() {
 
-    double prices[] = {1.99, 9.99, 20.50, 1000.60, 999.99};
+    double prices[]{1.99, 9.99, 20.50, 1000.60, 999.99};
 
     std::cout << "Listagem de preços 1: \n";
 
     // Método 1
-    for(int i = 0; i < sizeof(prices)/sizeof(prices[0]); i++) {
+    for(int i {0}; i < sizeof(prices)/sizeof(prices[0]); i++) {
         std::cout << prices[i] << '\n';
     }
     

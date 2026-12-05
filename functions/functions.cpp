@@ -18,8 +18,8 @@ double square(double num);  // função que retorna um double
 
 // Função principal
 int main() {
-    std::string username;
-    double num;
+    std::string username{};
+    double num{};
 
     std::cout << "Qual o seu nome? ";
     std::getline(std::cin >> std::ws, username);
