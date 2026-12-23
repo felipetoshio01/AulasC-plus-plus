@@ -10,8 +10,8 @@ int main() {
 
     bool running{true};
     int number{randomize(mt, 1, 10)};
-    int guess{};
-    int tries{};
+    int guess{0};
+    int tries{0};
 
     char repeat{};
 
@@ -22,7 +22,7 @@ int main() {
         std::cin >> guess;
         tries++;
 
-        // Compara os números
+        // Compara os números para determinar o quão perto está
         if (guess > number) {
             std::cout << "O número é menor!" << '\n' << '\n';
 
@@ -45,11 +45,11 @@ int main() {
             
             // Não repetir
             } else if (repeat == 'N' || repeat == 'n') {
-                std::cout << "Tchau!";
+                std::cout << "Tchau!\n";
                 running = false;
 
             } else {
-                std::cout << "É uma simples pergunta de Y ou N! Vai embora";
+                std::cout << "É uma simples pergunta de Y ou N! Vai embora\n";
                 running = false;
             }
         }
@@ -60,7 +60,7 @@ int main() {
 
 int randomize(std::mt19937 &gen, int start_value, int end_value) {
     
-    // Limita o gerador
+    // Limita o gerador para o determinado intervalo
     std::uniform_int_distribution dist{start_value, end_value};
 
     return dist(gen);

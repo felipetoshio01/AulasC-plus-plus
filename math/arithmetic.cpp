@@ -25,11 +25,11 @@ int main() {
     std::cout << "num1 % num2: " << static_cast<int>(num1) % static_cast<int>(num2) << '\n';
 
     // ++ e --
-    num1++;
-    std::cout << "num1++: " << num1 << '\n';
+    ++num1;
+    std::cout << "++num1: " << num1 << '\n';
 
-    num2--;
-    std::cout << "num2--: " << num2 << '\n';
+    --num2;
+    std::cout << "--num2: " << num2 << '\n';
 
     // Para fazer num = num <operator> value; temos:
     // -> num <operator>= value;

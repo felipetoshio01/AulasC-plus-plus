@@ -9,7 +9,7 @@
     dependendo de quantos elementos armazenam
 
     Sintaxe:
-    vector<type> <vector-name> = {};
+    vector<type> <vector-name>{};
 ===============================================================
 */
 

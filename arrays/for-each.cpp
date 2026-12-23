@@ -27,7 +27,7 @@ int main() {
     std::cout << "Listagem de preços 1: \n";
 
     // Método 1
-    for(int i {0}; i < sizeof(prices)/sizeof(prices[0]); i++) {
+    for(int i {0}; i < sizeof(prices)/sizeof(prices[0]); ++i) {
         std::cout << prices[i] << '\n';
     }
     

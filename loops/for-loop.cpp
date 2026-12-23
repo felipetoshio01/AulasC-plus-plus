@@ -13,14 +13,14 @@
 int main() {
     
     // Começa em 0; vai até 10; de 1 em 1
-    for (int i{0}; i <= 10; i++) {
+    for (int i{0}; i <= 10; ++i) {
         std::cout << i << " -> ";
     }
 
     std::cout << '\n';
 
     // Começa em 10, vai até 0; de 1 em 1
-    for (int i{10}; i >= 0; i--) {
+    for (int i{10}; i >= 0; --i) {
         std::cout << i << " -> ";
     }
 

@@ -34,7 +34,7 @@ int main() {
     // Cria um limite (para dados)
     std::uniform_int_distribution dice_6{1, 6};
 
-    for (int i{1}; i <= 50 ; i++) {
+    for (int i{1}; i <= 50 ; ++i) {
         // Sorteia um número
         std::cout << dice_6(mt) << ' ';
 
