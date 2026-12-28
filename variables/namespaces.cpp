@@ -1,13 +1,25 @@
 #include <iostream>
 
 // namespace serve para evitar conflitos de variáveis
+// Por convenção, nomes de namespaces devem ser capitalizadas
 
-namespace user1 {
-    std::string password{"12345"};
+namespace Foo {
+    void do_something() {
+        std::cout << "Olá!" << '\n';
+    }
 }
 
-namespace user2 {
-    std::string password{"BananaSauro"};
+namespace Goo {
+    void do_something() {
+        std::cout << "Tchau!" << '\n';
+    }
+
+    // Nested namespace
+    namespace Bar {
+        void greet_user() {
+            std::cout << "Olá usuário!" << '\n';
+        }
+    }
 }
 
 // :: = delimitador de escopo da variável
@@ -18,13 +30,20 @@ namespace user2 {
 // using <nome-namespace>::<variável>
 // -> Diz que toda variável com esse nome será dessa namespace
 
-// Não precisa mais usar o prefixo std:: para o cout
-using std::cout;
-
 int main() {
     
-    cout << "Senha 1: " << user1::password << '\n'; 
-    cout << "Senha 2: " << user2::password;
+    // Duas funções diferentes
+    Foo::do_something();
+    Goo::do_something();
+
+    // Acessar um nested namespace
+    Goo::Bar::greet_user();
+
+    // Aliases para encurtar nomes
+    namespace Active = Goo::Bar;
+
+    // Funciona como Goo::Bar
+    Active::greet_user();
 
     return 0;
 }

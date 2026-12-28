@@ -1,14 +1,13 @@
 #include <iostream>
+#include <string_view>
 
 int char_to_digit(char x);
-char digit_to_char(int x);
-bool validate(std::string credit_card);
-void double_digits(std::string &credit_card);
-int sum_digits(std::string credit_card);
+bool validate(std::string_view credit_card);
+int sum_digits(std::string_view credit_card);
 
 int main() {
 
-    std::string credit_card{"4664901702925494"};
+    std::string_view credit_card{"4664901702925494"};
 
     if (validate(credit_card)) {
         std::cout << "Cartão \"" << credit_card << "\" é válido! ✔️";
@@ -21,16 +20,11 @@ int main() {
 }
 
 // Valida o cartão pelo algoritmo
-bool validate(std::string credit_card) {
+bool validate(std::string_view credit_card) {
 
-    int sum{};
-
-    // Dobra alternadamente os dígitos
-    double_digits(credit_card);
-
-    // Soma os dígitos
-    sum = sum_digits(credit_card);
-
+    // Soma os dígitos de acordo com o algorítimo, para em seguida verificar sua validade
+    int sum{sum_digits(credit_card)};
+    
     // Verifica se é múltiplo de 10
     if (sum % 10 == 0) {
         return true;
@@ -40,42 +34,31 @@ bool validate(std::string credit_card) {
     }
 }
 
-// Dobra de 2 em 2 os dígitos do cartão
-void double_digits(std::string &credit_card) {
+// Soma cada dígito
+int sum_digits(std::string_view credit_card) {
 
+    int result{0};
     int digit{};
 
-    for (int i {0}; i < credit_card.length(); i += 2) {
-        // Dobra o número
+    for (int i{0}; i < credit_card.length(); ++i) {
         digit = char_to_digit(credit_card[i]);
-        digit *= 2;
 
-        // Muda se for maior do que 9
-        if (digit > 9) {digit -= 9;}
+        // Dobra intercaladamente os dígitos do cartão
+        if (i % 2 == 0) {
+            digit *= 2;
 
-        // Substitui
-        credit_card[i] = digit_to_char(digit);
+            if (digit > 9)
+                digit -= 9;
+        }
+
+        result += digit;
     }
-}
 
-// Soma cada dígito
-int sum_digits(std::string credit_card) {
-
-    int result{};
-
-    for(char number : credit_card) {
-        result += char_to_digit(number);
-    }
-    
+    // Retorna a soma dos dígitos, incluindo os dobrados
     return result;
 }
 
 // Transforma um char no seu respectivo dígito
 int char_to_digit(char x) {
     return static_cast<int>(x) - static_cast<int>('0');
-}
-
-// Transforma um dígito no seu respectivo char
-char digit_to_char(int x) {
-    return static_cast<char>(x + (int) '0');
 }

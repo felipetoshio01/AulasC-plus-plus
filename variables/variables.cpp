@@ -1,5 +1,8 @@
 #include <iostream>
 
+// Inclui strings
+#include <string>
+
 int main() {
 
     // Declaração. É obrigatório dizer o type da variável
@@ -32,6 +35,8 @@ int main() {
     // const = contantes
     const double PI{3.14159};
     
+    std::cout << std::boolalpha;  // Formata o "true" e "false"
+
     std::cout << "Nome: " << name << '\n';
     std::cout << "Idade: " << age << '\n';
     std::cout << "Nível: " << level << '\n';

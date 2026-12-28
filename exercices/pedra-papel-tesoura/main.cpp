@@ -1,5 +1,6 @@
 #include <iostream>
 #include <random>
+#include <string>
 
 std::string compute_result(std::mt19937 &gen, int user_guess);
 
