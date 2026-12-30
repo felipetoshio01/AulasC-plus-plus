@@ -2,7 +2,6 @@
 #include <cmath>
 
 int main() {
-    
     double cat1{};
     std::cout << "Medida do primero cateto: ";
     std::cin >> cat1;

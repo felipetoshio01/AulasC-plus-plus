@@ -14,7 +14,7 @@
 int main() {
 
     std::cout << "Olá mundo!" << '\n';
-    std::cout << "Este é meu primeiro programa C++!";
+    std::cout << "Este é meu primeiro programa C++!\n";
 
     // Retornar 0 implica que não houve erros
     // Retornar 1 implica um erro

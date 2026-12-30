@@ -1,25 +1,24 @@
 #include <iostream>
 #include <random>
 
-int randomize(std::mt19937 &gen, int start_value, int end_value);
+std::mt19937 create_generator();
+int randomize(int max, int min);
 
 int main() {
-
-    // Inicia o PRNG
-    std::mt19937 mt{std::random_device{}()};
-
     bool running{true};
-    int number{randomize(mt, 1, 10)};
-    int guess{0};
+    int number{randomize(1, 10)};
     int tries{0};
-
-    char repeat{};
 
     std::cout << "================= Advinha-Número ================" << '\n';
 
     while(running) {
         std::cout << "Chute um número (1-10): ";
+
+        // Obtém o input do usuário
+        int guess{0};
         std::cin >> guess;
+
+        // Atualiza o número de tentativas que o usuário precisou
         tries++;
 
         // Compara os números para determinar o quão perto está
@@ -35,12 +34,13 @@ int main() {
             std::cout << "Você precisou de " << tries << " chutes" << '\n' << '\n';
             
             std::cout << "Jogar novamente? [Y/N] ";
+            char repeat{};
             std::cin >> repeat;
             
             // Repetir
             if (repeat == 'Y' || repeat == 'y') {
                 std::cout << "De novo!" << '\n' << '\n';
-                number = randomize(mt, 1, 10);
+                number = randomize(1, 10);
                 tries = 0;
             
             // Não repetir
@@ -58,10 +58,18 @@ int main() {
     return 0;
 }
 
-int randomize(std::mt19937 &gen, int start_value, int end_value) {
-    
+std::mt19937 create_generator() {
+    std::random_device rd{};
+    std::seed_seq seed{rd(), rd(), rd(), rd(), rd(), rd(), rd(), rd()};
+
+    return std::mt19937(seed);
+}
+
+int randomize(int max, int min) {
+    static std::mt19937 gen{create_generator()};
+
     // Limita o gerador para o determinado intervalo
-    std::uniform_int_distribution dist{start_value, end_value};
+    std::uniform_int_distribution dist{max, min};
 
     return dist(gen);
 }

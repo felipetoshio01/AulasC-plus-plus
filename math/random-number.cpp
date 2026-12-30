@@ -10,6 +10,9 @@
     aleatórios
     -> O que será usado é o Mersenne Twister
 
+    Criar seed:
+    std::seed_seq seed{<integers>}
+
     Inicializar:
     std::mt19937 mt{<seed>};
 
@@ -27,9 +30,14 @@
 
 int main() {
 
+    // Cria um gerador de inteiros para seeds
+    std::random_device rd{};
+
+    // Cria uma seed que junta vários inteiros (32 bits) para aumentar a variedade
+    std::seed_seq seed{rd(), rd(), rd(), rd(), rd(), rd(), rd(), rd()};
+
     // Inicializa o gerador
-    std::mt19937 mt{std::random_device{}()};
-    // std::random_device{}() cria primeiro o objeto do gerador e logo em seguida chama o .operator(), que gera um número aleatório 
+    std::mt19937 mt{seed};
 
     // Cria um limite (para dados)
     std::uniform_int_distribution dice_6{1, 6};

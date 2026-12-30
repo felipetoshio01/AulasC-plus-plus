@@ -21,12 +21,12 @@
 
 int main() {
 
-    int dayOfWeek {};
+    int day_of_week{};
 
     std::cout << "Insira o dia da semana (1 a 7): ";
-    std::cin >> dayOfWeek;
+    std::cin >> day_of_week;
 
-    switch (dayOfWeek) {
+    switch (day_of_week) {
         case 1:
             std::cout << "Domingo. Aff, quase começando a semana";
             break;

@@ -24,7 +24,7 @@ bool validate(std::string_view credit_card) {
 
     // Soma os dígitos de acordo com o algorítimo, para em seguida verificar sua validade
     int sum{sum_digits(credit_card)};
-    
+
     // Verifica se é múltiplo de 10
     if (sum % 10 == 0) {
         return true;
@@ -47,8 +47,9 @@ int sum_digits(std::string_view credit_card) {
         if (i % 2 == 0) {
             digit *= 2;
 
-            if (digit > 9)
+            if (digit > 9) {
                 digit -= 9;
+            }
         }
 
         result += digit;
